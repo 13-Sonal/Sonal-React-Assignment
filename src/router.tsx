@@ -3,6 +3,7 @@ import Root from './routes/__root'
 import CreateUser from './routes/index'
 import UserList from './routes/users.index'
 import EditUser from './routes/users.$id.edit'
+import PostList from './pages/PostsList'
 
 const rootRoute = createRootRoute({
   component: Root,
@@ -26,10 +27,18 @@ const editRoute = createRoute({
   component: EditUser,
 });
 
+const postsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/posts",
+  component: PostList,
+});
+
+
 const routeTree = rootRoute.addChildren([
   indexRoute, 
   usersRoute,
-  editRoute
+  editRoute,
+  postsRoute
 ])
 
 export const router = createRouter({ routeTree });
